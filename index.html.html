@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anand Shakti Medical Store | Dashboard</title>
+<style>
+:root{--green:#073d38;--green2:#0c6257;--lime:#d9f36a;--bg:#f4f7f5;--ink:#172521;--muted:#71817b;--line:#e5ece8;--white:#fff;--red:#e96b6b;--amber:#e9b84f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+.shell{display:flex;min-height:100vh}.side{width:225px;background:var(--green);color:#dcece7;padding:22px 15px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;border-bottom:1px solid #ffffff20}.logo{width:34px;height:34px;border-radius:11px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-weight:900;font-size:18px}.brand b{display:block;color:white;font-size:14px}.brand small{color:#a8c5bb;font-size:10px}
+.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#c6d9d2;text-align:left;padding:11px 12px;border-radius:9px;cursor:pointer;font-weight:600}.nav button.active,.nav button:hover{background:var(--lime);color:var(--green)}.sidefoot{margin-top:auto;background:#ffffff12;border:1px solid #ffffff20;border-radius:13px;padding:14px;font-size:12px;color:#d3e4dd}.sidefoot b{color:white;display:block;margin-bottom:5px}
+.main{flex:1;min-width:0;padding:25px 30px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.eyebrow{color:var(--muted);font-size:12px}.top h1{font-size:23px;margin:2px 0 0}.profile{display:flex;align-items:center;gap:9px;font-weight:650}.avatar{width:35px;height:35px;border-radius:50%;background:#dcebdc;display:grid;place-items:center;color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:17px}.stat,.panel,.category{background:var(--white);border:1px solid var(--line);border-radius:13px}.stat{padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin:7px 0 2px}.stat em{font-style:normal;color:var(--green2);font-size:11px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.category{padding:13px 14px}.category span{color:var(--muted);font-size:11px}.category b{display:block;font-size:20px;margin:4px 0}.category small{color:var(--green2);font-size:10px}
+.panel{padding:17px;margin-bottom:16px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panelhead h2{font-size:16px;margin:0}.tools{display:flex;gap:8px;flex-wrap:wrap}.search{border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:190px;outline-color:var(--green2)}.btn{border:0;border-radius:8px;padding:9px 13px;background:var(--green);color:white;font-weight:650;cursor:pointer}.btn.light{background:#edf4ef;color:var(--green)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;color:var(--muted);font-size:11px;font-weight:650;background:#f8faf9}td,th{padding:12px 10px;border-bottom:1px solid var(--line)}td{font-size:12px}.pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700}.ok{background:#e6f5e9;color:#287443}.low{background:#fff4d9;color:#946600}.expired{background:#ffe7e7;color:#b23b3b}
+.section{display:none}.section.show{display:block}.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.info{background:white;border:1px solid var(--line);padding:16px;border-radius:12px}.info h3{margin:0 0 12px;font-size:14px}.field{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;font-size:12px}.field span{color:var(--muted)}.note{color:var(--muted);font-size:11px;margin-top:12px}
+.modal{display:none;position:fixed;inset:0;background:#10231fcc;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{background:white;border-radius:15px;padding:20px;width:min(440px,100%)}.dialog h3{margin-top:0}.dialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;margin:5px 0 12px}.actions{display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:900px){.side{width:185px}.stats,.categories{grid-template-columns:repeat(2,1fr)}.main{padding:20px}}
+@media(max-width:620px){.shell{display:block}.side{width:100%;padding:12px;gap:10px}.brand{padding-bottom:10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.sidefoot{display:none}.main{padding:16px}.top h1{font-size:19px}.stats,.categories,.info-grid{grid-template-columns:1fr 1fr}.search{min-width:130px;width:100%}.panelhead{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand"><div class="logo">+</div><div><b>ANAND SHAKTI</b><small>MEDICAL STORE</small></div></div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+  <button data-page="medicines">▤ &nbsp; Medicines</button>
+  <button data-page="categories">▥ &nbsp; Categories</button>
+  <button data-page="sales">₹ &nbsp; Sales</button>
+  <button data-page="license">▣ &nbsp; License Details</button>
+  <button data-page="settings">⚙ &nbsp; Store Profile</button>
+ </nav>
+ <div class="sidefoot"><b>Store compliance</b>Keep license and pharmacist registration details up to date. Add verified information in License Details.</div>
+</aside>
+<main class="main">
+ <header class="top"><div><div class="eyebrow">ANAND SHAKTI MEDICAL STORE / <span id="crumb">DASHBOARD</span></div><h1 id="heading">Dashboard Overview</h1></div><div class="profile"><div class="avatar">AS</div><span>Store Admin</span></div></header>
+
+<section id="dashboard" class="section show">
+ <div class="stats">
+  <div class="stat"><small>Total Medicines</small><strong id="totalCount">6</strong><em>In inventory register</em></div>
+  <div class="stat"><small>Low Stock Items</small><strong id="lowCount">2</strong><em>Review replenishment</em></div>
+  <div class="stat"><small>Out of Stock</small><strong id="outCount">1</strong><em>Requires stock update</em></div>
+  <div class="stat"><small>License Records</small><strong>0</strong><em>Add verified details</em></div>
+ </div>
+ <div class="categories">
+  <div class="category"><span>Tablets</span><b>120</b><small>Sample category count</small></div>
+  <div class="category"><span>Capsules</span><b>45</b><small>Sample category count</small></div>
+  <div class="category"><span>Syrups</span><b>28</b><small>Sample category count</small></div>
+  <div class="category"><span>Other</span><b>16</b><small>Sample category count</small></div>
+ </div>
+ <div class="panel"><div class="panelhead"><h2>Recent Medicine Inventory</h2><button class="btn light" onclick="showPage('medicines')">View all medicines →</button></div><div class="tablewrap"><table><thead><tr><th>Medicine</th><th>Generic / Salt</th><th>Category</th><th>Stock</th><th>Expiry</th><th>Status</th></tr></thead><tbody id="dashRows"></tbody></table></div></div>
+</section>
+
+<section id="medicines" class="section">
+ <div class="panel"><div class="panelhead"><h2>Medicine Inventory</h2><div class="tools"><input class="search" id="search" placeholder="Search medicine or salt..." oninput="render()"><button class="btn" onclick="openModal()">+ Add Medicine</button></div></div><div class="tablewrap"><table><thead><tr><th>Medicine</th><th>Generic / Salt</th><th>Category</th><th>Batch No.</th><th>Stock</th><th>Expiry</th><th>Status</th></tr></thead><tbody id="medicineRows"></tbody></table></div><p class="note">Demo records only. Replace with verified product, batch and expiry information. Medicine details here are not medical advice.</p></div>
+</section>
+
+<section id="categories" class="section"><div class="panel"><h2>Medicine Categories</h2><div class="info-grid"><div class="info"><h3>Tablets</h3><p>Solid oral dosage forms.</p></div><div class="info"><h3>Capsules</h3><p>Capsule dosage forms.</p></div><div class="info"><h3>Syrups</h3><p>Liquid oral preparations.</p></div><div class="info"><h3>Other</h3><p>Other registered inventory types.</p></div></div></div></section>
+<section id="sales" class="section"><div class="panel"><h2>Sales Register</h2><p class="note">Sales entry module can be connected after store details and tax requirements are confirmed. Do not enter patient medical information in this demo.</p></div></section>
+<section id="license" class="section"><div class="panel"><h2>Drug License & Pharmacist Information</h2><div class="info-grid"><div class="info"><h3>Store License</h3><div class="field"><span>Retail Drug License No.</span><b>Not added</b></div><div class="field"><span>Wholesale License No.</span><b>Not added</b></div><div class="field"><span>Issuing Authority</span><b>Not added</b></div><div class="field"><span>Validity / Renewal Date</span><b>Not added</b></div></div><div class="info"><h3>Responsible Pharmacist</h3><div class="field"><span>Name</span><b>Not added</b></div><div class="field"><span>Registration Number</span><b>Not added</b></div><div class="field"><span>Registering Council</span><b>Not added</b></div><div class="field"><span>Qualification</span><b>Not added</b></div></div></div><p class="note">Enter only genuine details exactly as printed on official documents. This website does not issue or validate a drug license.</p><button class="btn" onclick="alert('License edit form can be added in the next version.')">Edit License Information</button></div></section>
+<section id="settings" class="section"><div class="panel"><h2>Store Profile</h2><div class="info"><div class="field"><span>Store Name</span><b>Anand Shakti Medical Store</b></div><div class="field"><span>Address</span><b>Kolar Road, Bhopal, Madhya Pradesh, India</b></div><div class="field"><span>Phone</span><b>To be added</b></div><div class="field"><span>Opening Hours</span><b>To be added</b></div></div><p class="note">Update address and contact details before publishing this website.</p></div></section>
+</main></div>
+
+<div class="modal" id="modal"><div class="dialog"><h3>Add Medicine</h3><label>Medicine name<input id="mName" placeholder="Enter medicine name"></label><label>Generic / Salt<input id="mSalt" placeholder="Enter salt composition"></label><label>Category<input id="mCat" placeholder="Tablet / Capsule / Syrup"></label><label>Batch number<input id="mBatch" placeholder="Batch number"></label><label>Stock quantity<input id="mStock" type="number" min="0" placeholder="0"></label><label>Expiry date<input id="mExpiry" type="date"></label><div class="actions"><button class="btn light" onclick="closeModal()">Cancel</button><button class="btn" onclick="addMedicine()">Save medicine</button></div></div></div>
+<script>
+let medicines=[
+{name:"Paracetamol 500 mg",salt:"Paracetamol",cat:"Tablet",batch:"DEMO001",stock:120,expiry:"2027-08-31"},
+{name:"Amoxicillin 500 mg",salt:"Amoxicillin",cat:"Capsule",batch:"DEMO002",stock:18,expiry:"2027-05-31"},
+{name:"Cetirizine 10 mg",salt:"Cetirizine",cat:"Tablet",batch:"DEMO003",stock:0,expiry:"2027-11-30"},
+{name:"ORS",salt:"Oral Rehydration Salts",cat:"Other",batch:"DEMO004",stock:95,expiry:"2027-04-30"},
+{name:"Antacid suspension",salt:"As printed on pack",cat:"Syrup",batch:"DEMO005",stock:9,expiry:"2027-03-31"},
+{name:"Vitamin B Complex",salt:"As printed on pack",cat:"Capsule",batch:"DEMO006",stock:65,expiry:"2027-09-30"}];
+function status(m){if(m.stock===0)return ['Out of stock','expired'];if(m.stock<20)return ['Low stock','low'];return ['In stock','ok']}
+function row(m,withBatch){let s=status(m);return `<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.salt)}</td><td>${esc(m.cat)}</td>${withBatch?`<td>${esc(m.batch)}</td>`:''}<td>${m.stock}</td><td>${m.expiry||'—'}</td><td><span class="pill ${s[1]}">${s[0]}</span></td></tr>`}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let q=(document.getElementById('search')?.value||'').toLowerCase();let filtered=medicines.filter(m=>(m.name+' '+m.salt+' '+m.cat).toLowerCase().includes(q));document.getElementById('medicineRows').innerHTML=filtered.map(m=>row(m,true)).join('');document.getElementById('dashRows').innerHTML=medicines.slice(0,5).map(m=>row(m,false)).join('');document.getElementById('totalCount').textContent=medicines.length;document.getElementById('lowCount').textContent=medicines.filter(m=>m.stock>0&&m.stock<20).length;document.getElementById('outCount').textContent=medicines.filter(m=>m.stock===0).length}
+function showPage(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('show',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let title={dashboard:'Dashboard Overview',medicines:'Medicine Inventory',categories:'Medicine Categories',sales:'Sales Register',license:'License Details',settings:'Store Profile'}[id];document.getElementById('heading').textContent=title;document.getElementById('crumb').textContent=id.toUpperCase()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function openModal(){document.getElementById('modal').classList.add('open')}function closeModal(){document.getElementById('modal').classList.remove('open')}
+function addMedicine(){let name=document.getElementById('mName').value.trim();if(!name){alert('Enter medicine name');return}medicines.push({name,salt:document.getElementById('mSalt').value.trim(),cat:document.getElementById('mCat').value.trim(),batch:document.getElementById('mBatch').value.trim(),stock:Number(document.getElementById('mStock').value)||0,expiry:document.getElementById('mExpiry').value});render();closeModal();['mName','mSalt','mCat','mBatch','mStock','mExpiry'].forEach(id=>document.getElementById(id).value='');}
+render();
+</script>
+</body></html>
